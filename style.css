@@ -1,11 +1,11 @@
 /* Start variables */
 :root {
-    --header-bg-color: #444;
+    --header-bg-color: #161b22;
     --header-menu-bg-color: #ddd;
-    --main-bg-color: #000;
-    --content-bg-color: #666;
-    --btn-primary-color: #006dee;
-    --btn-primary-alt-color: #5b92f2;
+    --main-bg-color: #0d1117;
+    --content-bg-color: #161b22;
+    --text-blue-color: #58a6ff;
+    --text-color: #c9d1d9;
 }
 /* End variables */
 /* Start global rules */
@@ -57,7 +57,9 @@ ul {
 /* End global rules */
 /* Start header */
 header {
+    border: 1px solid #30363d;
     background-color: var(--header-bg-color);
+    padding-top: 15px;
 }
 header .container {
     display: flex;
@@ -89,6 +91,12 @@ header .logo .image img {
 header .logo > div:not(.image) {
     display: grid;
     place-content: center;
+}
+header .logo > div:not(.image) h2 {
+    color: #f0f6fc;
+}
+header .logo > div:not(.image) p {
+    color: #8b949e;
 }
 header .search-bar {
     display: flex;
@@ -213,17 +221,25 @@ main #repos {
 main .box {
     background-color: var(--main-bg-color);
     padding: 10px;
+    border: 1px solid #30363d;
     border-radius: 10px;
 }
 main .box h2 {
     text-align: center;
-    border-bottom: 1px solid white;
-    padding-bottom: 5px;
+    border-bottom: 1px solid #30363d;
+    padding-bottom: 10px;
     margin-bottom: 10px;
 }
 main .box h2 a {
-    color: white;
+    color: var(--text-blue-color);
     text-decoration: none;
+}
+main .box p {
+    color: var(--text-color);
+    padding-bottom: 10px;
+    padding-left: 10px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #30363d;
 }
 main .box .langs {
     display: flex;
@@ -231,10 +247,15 @@ main .box .langs {
     gap: 10px;
 }
 main .box .lang {
-    display: flex;
-    align-items: center;
+    /* display: flex;
+    align-items: center; */
+    background-color: rgba(56, 139, 253, 0.15);
+    color: var(--text-blue-color);
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 0.85em;
 }
-main .box .lang::before {
+/* main .box .lang::before {
     content: "";
     display: inline-block;
     width: 5px;
@@ -242,7 +263,7 @@ main .box .lang::before {
     background-color: white;
     border-radius: 50%;
     margin-right: 5px;
-}
+} */
 main .container #message {
     text-align: center;
     font-weight: bold;

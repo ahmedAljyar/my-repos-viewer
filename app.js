@@ -36,7 +36,8 @@ searchEl.addEventListener("keypress", (event) => {
 
 // toggle filter menu
 filterBtn.addEventListener("click", () => {
-    filterMenu.classList.toggle("show")
+    if (languages.length)
+        filterMenu.classList.toggle("show")
 });
 
 // select filter in menu
@@ -120,6 +121,7 @@ function renderRepos (repos) {
         reposHtml += `
         <div class="box">
             <h2><a href="${repo.url}" target="_blank" rel="noopener noreferrer">${repo.name}</a></h2>
+            <p class="description">${repo.description}</p>
             <div class="langs">
                 ${langsHtml}
             </div>
@@ -147,7 +149,7 @@ async function getRepos() {
         }
         const repos = await res.json();
         return await Promise.all(repos.map(async (repo) => {
-            return {name: repo.name,languages: await getRepoLangs(repo), url: repo.html_url};
+            return {name: repo.name, description: repo.description, languages: await getRepoLangs(repo), url: repo.html_url};
         }));
     } catch (error) {
         console.error("Error fetching repos", error);
@@ -186,3 +188,10 @@ getRepos().then((repos) => {
     filterMenu.getElementsByTagName("ul")[0].innerHTML = filterItems;
     renderRepos(reposList);
 })
+
+// test values
+    // reposList = [
+    //     {name: "project", description: "this is project",languages: ["css", "html"], url: "https://www.google.com"},
+    //     {name: "project2", description: "this is project2",languages: ["css", "html", "js"], url: "https://www.youtube.com"}
+    // ]
+    // renderRepos(reposList);
