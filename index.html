@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <title>Github repos viewer</title>
+        <meta name="description" content="my github repos">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="icon" href="logo.png" type="image/png">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <header>
+            <div class="container">
+                <div class="logo">
+                    <div class="image">
+                        <img src="logo.png" alt="">
+                    </div>
+                    <div>
+                        <h2>Ahmed Aljyr</h2>
+                        <p>My projects from github</p>
+                    </div>
+                </div>
+                <div class="search-bar">
+                    <button id="search-btn">
+                        <i class="fa-brands fa-sistrix"></i>
+                    </button>
+                    <input type="text" name="" id="search-el" placeholder="Search">
+                </div>
+                <div class="filter">
+                    <div class="filter-btn" id="filter-btn">
+                        <span>Languages used</span>
+                        <i class="fa-solid fa-filter"></i>
+                    </div>
+                    <div class="filter-menu" id="filter-menu">
+                        <div id="remove-selection">Select nothing</div>
+                        <ul></ul>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <main>
+            <div class="container">
+                <div id="repos"></div>
+                <div id="message">loading...</div>
+            </div>
+        </main>
+        <script src="app.js" async defer></script>
+    </body>
+</html>
