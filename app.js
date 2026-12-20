@@ -36,8 +36,7 @@ searchEl.addEventListener("keypress", (event) => {
 
 // toggle filter menu
 filterBtn.addEventListener("click", () => {
-    if (languages.length)
-        filterMenu.classList.toggle("show")
+    if (Object.keys(languages).length) filterMenu.classList.toggle("show")
 });
 
 // select filter in menu
